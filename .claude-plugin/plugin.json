@@ -1,0 +1,20 @@
+{
+  "name": "skills-outpost-publish",
+  "displayName": "Skills Outpost Publishing",
+  "version": "1.0.0",
+  "description": "Publish and update your own AI skills and agents on Skills Outpost from your AI agent.",
+  "author": {
+    "name": "Skills Outpost",
+    "url": "https://skillsoutpost.com"
+  },
+  "homepage": "https://skillsoutpost.com/publish/agents",
+  "repository": "https://github.com/SkillsOutpostCoding/skills-outpost-publish",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "publish",
+    "marketplace",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://skillsoutpost.com/privacy"
+}

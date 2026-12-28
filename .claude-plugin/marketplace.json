@@ -1,0 +1,15 @@
+{
+  "name": "skills-outpost",
+  "owner": {
+    "name": "Skills Outpost",
+    "url": "https://skillsoutpost.com"
+  },
+  "description": "Skills Outpost add-ons",
+  "plugins": [
+    {
+      "name": "skills-outpost-publish",
+      "source": "./",
+      "description": "Publish and update your own AI skills and agents on Skills Outpost from your AI agent."
+    }
+  ]
+}

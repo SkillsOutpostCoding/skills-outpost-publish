@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skills-outpost-publish": {
+      "type": "http",
+      "url": "https://skillsoutpost.com/mcp/publish"
+    }
+  }
+}
