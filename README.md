@@ -14,6 +14,8 @@ This add-on holds two things: the address of our publishing server, and a short 
 /plugin install skills-outpost-publish@skills-outpost
 ```
 
+Then type `/reload-plugins` or start a new session, and type `/mcp` to start signing in.
+
 **Codex**
 
 ```
@@ -26,7 +28,7 @@ codex mcp login skills-outpost-publish
 Outside Claude Code the address alone is enough to publish. To add the skill as well:
 `npx skills add SkillsOutpostCoding/skills-outpost-publish`
 
-Then sign in or create an account on the Skills Outpost page that opens, accept the Terms of Use and choose Allow.
+Signing in opens a Skills Outpost page. There you sign in or create an account, accept the Terms of Use and choose Allow.
 
 ## Use
 

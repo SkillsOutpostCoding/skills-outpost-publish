@@ -12,17 +12,28 @@ The tools come from the MCP server at `https://skillsoutpost.com/mcp/publish`: `
 
 ## If the tools are missing
 
-The person adds the server and signs in. Give them the commands for their app, and run them only if they ask you to.
+The person signs in. Where the server is missing, they add it first. Give them the steps for their app, and run
+commands only if they ask you to.
 
-- Claude Code: `claude mcp add --transport http skills-outpost-publish https://skillsoutpost.com/mcp/publish`, then
+- Claude Code with this add-on installed: right after installing it, the person types `/reload-plugins` or starts a new
+  session. Then they type `/mcp` and sign in to the Skills Outpost publishing server there.
+- Claude Code without the add-on:
+  `claude mcp add --transport http skills-outpost-publish https://skillsoutpost.com/mcp/publish`, then
   `claude mcp login skills-outpost-publish`
 - Codex: `codex mcp add skills-outpost-publish --url https://skillsoutpost.com/mcp/publish`, then
   `codex mcp login skills-outpost-publish`
 - Other apps: add a remote MCP server with this address.
 
-On the Skills Outpost page that opens, the person signs in or creates an account, accepts the Terms of Use and chooses
-Allow. If a tool answers that the current Terms of Use are not accepted, give the person the address from the answer.
-Only they can accept them.
+If you cannot tell whether the add-on is installed in Claude Code, ask the person. If they do not know, they type
+`/reload-plugins` and then `/mcp`. If they find the Skills Outpost publishing server there, they sign in to it. Give the
+two `claude mcp` commands only if they find none.
+
+`/mcp` needs a Claude Code session in which the person types. In a run without one, tell them to sign in from such a
+session first, and stop.
+
+Signing in opens a Skills Outpost page. There the person signs in or creates an account, accepts the Terms of Use and
+chooses Allow. If a tool answers that the current Terms of Use are not accepted, give the person the address from the
+answer. Only they can accept them.
 
 ## Publish
 
