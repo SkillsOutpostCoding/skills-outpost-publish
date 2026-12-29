@@ -16,6 +16,10 @@ This add-on holds two things: the address of our publishing server, and a short 
 
 Then type `/reload-plugins` or start a new session, and type `/mcp` to start signing in.
 
+**Claude chat and Cowork**
+
+If you added this add-on in Claude chat or in Cowork, open the add-on's page there and add or connect its server under Connectors.
+
 **Codex**
 
 ```
@@ -25,14 +29,14 @@ codex mcp login skills-outpost-publish
 
 **Other apps:** add `https://skillsoutpost.com/mcp/publish` as a remote MCP server.
 
-Outside Claude Code the address alone is enough to publish. To add the skill as well:
+In Codex and in other apps where you add the server by address, connect to it and sign in to use the publishing tools. To add the skill as well:
 `npx skills add SkillsOutpostCoding/skills-outpost-publish`
 
 Signing in opens a Skills Outpost page. There you sign in or create an account, accept the Terms of Use and choose Allow.
 
 ## Use
 
-Open the folder of your skill and ask, for example:
+If your app can open local folders, open the folder of your skill. Then ask, for example:
 
 - "Publish this skill on Skills Outpost."
 - "Change the setup instructions of my listing."

@@ -12,7 +12,7 @@ The tools come from the MCP server at `https://skillsoutpost.com/mcp/publish`: `
 
 ## If the tools are missing
 
-The person signs in. Where the server is missing, they add it first. Give them the steps for their app, and run
+The person connects the publishing server and signs in. The steps depend on their app. Give them the steps, and run
 commands only if they ask you to.
 
 - Claude Code with this add-on installed: right after installing it, the person types `/reload-plugins` or starts a new
@@ -20,16 +20,18 @@ commands only if they ask you to.
 - Claude Code without the add-on:
   `claude mcp add --transport http skills-outpost-publish https://skillsoutpost.com/mcp/publish`, then
   `claude mcp login skills-outpost-publish`
+- Claude chat or Cowork with this add-on added: the person opens the add-on's page there and adds or connects the
+  Skills Outpost publishing server under Connectors. They do not enter the server address by hand.
 - Codex: `codex mcp add skills-outpost-publish --url https://skillsoutpost.com/mcp/publish`, then
   `codex mcp login skills-outpost-publish`
 - Other apps: add a remote MCP server with this address.
 
-If you cannot tell whether the add-on is installed in Claude Code, ask the person. If they do not know, they type
+In Claude Code, if you cannot tell whether the add-on is installed, ask the person. If they do not know, they type
 `/reload-plugins` and then `/mcp`. If they find the Skills Outpost publishing server there, they sign in to it. Give the
 two `claude mcp` commands only if they find none.
 
-`/mcp` needs a Claude Code session in which the person types. In a run without one, tell them to sign in from such a
-session first, and stop.
+In Claude Code, `/mcp` needs a session in which the person types. In a Claude Code run without one, tell them to sign in
+from such a session first, and stop.
 
 Signing in opens a Skills Outpost page. There the person signs in or creates an account, accepts the Terms of Use and
 chooses Allow. If a tool answers that the current Terms of Use are not accepted, give the person the address from the

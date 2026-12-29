@@ -1,8 +1,8 @@
 {
   "name": "skills-outpost-publish",
   "displayName": "Skills Outpost Publishing",
-  "version": "1.0.1",
-  "description": "Publish and update your own AI skills and agents on Skills Outpost from your AI agent.",
+  "version": "1.0.2",
+  "description": "Publish and update your own free AI skills and agents on Skills Outpost from your AI agent.",
   "author": {
     "name": "Skills Outpost",
     "url": "https://skillsoutpost.com"
@@ -16,5 +16,8 @@
     "marketplace",
     "mcp"
   ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://skillsoutpost.com/publish/agents",
+  "termsOfServiceUrl": "https://skillsoutpost.com/terms",
   "privacyPolicyUrl": "https://skillsoutpost.com/privacy"
 }
