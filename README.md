@@ -5,32 +5,11 @@ catalog of ready-made agents and skills.
 
 This add-on holds two things: the address of our publishing server, and a short skill that tells your agent how to use it.
 
-## Install
+## Get connected
 
-**Claude Code**
+Follow [the publishing guide](https://skillsoutpost.com/publish/agents): step 1 there has the steps for Claude Code, Codex and other apps.
 
-```
-/plugin marketplace add SkillsOutpostCoding/skills-outpost-publish
-/plugin install skills-outpost-publish@skills-outpost
-```
-
-Then type `/reload-plugins` or start a new session, and type `/mcp` to start signing in.
-
-**Claude chat and Cowork**
-
-If you added this add-on in Claude chat or in Cowork, open the add-on's page there and add or connect its server under Connectors.
-
-**Codex**
-
-```
-codex mcp add skills-outpost-publish --url https://skillsoutpost.com/mcp/publish
-codex mcp login skills-outpost-publish
-```
-
-**Other apps:** add `https://skillsoutpost.com/mcp/publish` as a remote MCP server.
-
-In Codex and in other apps where you add the server by address, connect to it and sign in to use the publishing tools. To add the skill as well:
-`npx skills add SkillsOutpostCoding/skills-outpost-publish`
+In Claude chat and Cowork, the Skills Outpost publishing server is under Connectors on the add-on's page.
 
 Signing in opens a Skills Outpost page. There you sign in or create an account, accept the Terms of Use and choose Allow.
 
@@ -39,7 +18,7 @@ Signing in opens a Skills Outpost page. There you sign in or create an account, 
 If your app can open local folders, open the folder of your skill. Then ask, for example:
 
 - "Publish this skill on Skills Outpost."
-- "Change the setup instructions of my listing."
+- "Change the description of my listing."
 - "What is the status of my listings?"
 
 A free listing with its code on GitHub is public as soon as you send it. When it waits for a moderator instead, your agent tells you.

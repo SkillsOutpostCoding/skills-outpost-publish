@@ -1,37 +1,30 @@
 ---
 name: publish-to-skills-outpost
-description: Publish or update an AI skill or agent on Skills Outpost, a catalog of ready-made agents and skills. Use when someone asks to publish, list or submit their skill, SKILL.md folder or agent on Skills Outpost, or to change or check a listing they have there.
+description: Publish or update an AI skill or agent on Skills Outpost, a catalog of ready-made agents and skills. Use when someone asks to publish, list or submit their skill, skill folder or agent on Skills Outpost, or to change or check a listing they have there.
 license: MIT
-compatibility: Needs an app that can use a remote MCP server with sign-in, and network access to skillsoutpost.com.
+compatibility: Needs an app that can use a remote MCP server with sign-in, and network access.
 ---
 
 # Publish to Skills Outpost
 
-The tools come from the MCP server at `https://skillsoutpost.com/mcp/publish`: `my_listings`, `submit_listing`,
-`update_listing` and `submit_skill_version`. The input schema of each tool names its arguments.
+The publishing tools are `my_listings`, `submit_listing`, `update_listing` and `submit_skill_version`. The input schema of each
+tool names its arguments.
 
 ## If the tools are missing
 
-The person connects the publishing server and signs in. The steps depend on their app. Give them the steps, and run
-commands only if they ask you to.
+The person connects the Skills Outpost publishing server in their app and signs in. Tell them where to do that, and set
+nothing up yourself unless they ask you to. Ask which app they use. In Claude Code, also ask whether they have this
+add-on. If they do not know, they look in the app's list of MCP servers first; when the Skills Outpost publishing server
+is not there, the last case below applies.
 
-- Claude Code with this add-on installed: right after installing it, the person types `/reload-plugins` or starts a new
-  session. Then they type `/mcp` and sign in to the Skills Outpost publishing server there.
-- Claude Code without the add-on:
-  `claude mcp add --transport http skills-outpost-publish https://skillsoutpost.com/mcp/publish`, then
-  `claude mcp login skills-outpost-publish`
-- Claude chat or Cowork with this add-on added: the person opens the add-on's page there and adds or connects the
-  Skills Outpost publishing server under Connectors. They do not enter the server address by hand.
-- Codex: `codex mcp add skills-outpost-publish --url https://skillsoutpost.com/mcp/publish`, then
-  `codex mcp login skills-outpost-publish`
-- Other apps: add a remote MCP server with this address.
+- Claude Code with this add-on added: once the plugins are reloaded or a new session has started, the Skills Outpost
+  publishing server is in the app's list of MCP servers. The person signs in to it there, in a session in which they type.
+- Claude chat or Cowork with this add-on added: the Skills Outpost publishing server is under Connectors on the add-on's
+  page there.
+- Any other case, Codex and Claude Code without this add-on included: the steps for each app are in step 1 of the guide
+  "Publish with your AI agent" on the Skills Outpost website.
 
-In Claude Code, if you cannot tell whether the add-on is installed, ask the person. If they do not know, they type
-`/reload-plugins` and then `/mcp`. If they find the Skills Outpost publishing server there, they sign in to it. Give the
-two `claude mcp` commands only if they find none.
-
-In Claude Code, `/mcp` needs a session in which the person types. In a Claude Code run without one, tell them to sign in
-from such a session first, and stop.
+Ask the person to tell you when the tools are there, and stop until then.
 
 Signing in opens a Skills Outpost page. There the person signs in or creates an account, accepts the Terms of Use and
 chooses Allow. If a tool answers that the current Terms of Use are not accepted, give the person the address from the
@@ -42,27 +35,28 @@ answer. Only they can accept them.
 1. Call `my_listings`, and its next pages while `has_next` is true. If the person only asked for the status of their
    listings, report what you find and stop. If the skill is already listed, give its address and status, and change it
    only if the person asks (see Update).
-2. Read the skill: `SKILL.md`, the README, the license and the scripts. Describe the skill from what the files say, and
-   ask the person for what the files do not say. The fields hold public descriptions, never files, prompts or keys.
+2. Read the skill: its instructions, its description, its license and its scripts. Describe the skill from what the files
+   say, and ask the person for what the files do not say. The fields hold public descriptions, never files, prompts or keys.
 3. Set `rights_confirmed: true` only for what the person has confirmed. A request to publish alone is not that
    confirmation. If it is missing, show the person the listing text and, when files will be sent, their names, the
    license and the five lists of step 4. Quote the statement from the description of `rights_confirmed` in each tool you
    will call, and ask once for all of it.
 4. Choose the way:
-   - **The code is in a public GitHub repository.** Call `submit_listing` with every required field and the root address
-     of the repository as `repository_url`. A free listing with its code on GitHub is public as soon as it is sent. When
-     it waits for a moderator instead, the answer says so. An agent can be listed only this way.
+   - **The code is in a public GitHub repository.** Call `submit_listing` with every required field and the root
+     address of the repository as `repository_url`. Use the repository the person named or confirmed, not one you only
+     found in the files. A free listing with its code on GitHub is public as soon as it is sent. When it waits for a
+     moderator instead, the answer says so. An agent can be listed only this way.
    - **A skill that is not on GitHub.** Call `submit_listing` without `repository_url`. Then call `submit_skill_version`
      with the listing, a version number such as 1.0.0 that is higher than every earlier version, the name of the license
-     and all files of the skill as text. `SKILL.md`, with a name and a description at its top, must be among them. The
-     lists `permissions`, `network_access`, `models`, `dependencies` and `third_party_licenses` name everything the
-     skill uses, and a list left out means none. A moderator approves the listing and each version before people can
-     download the skill.
+     and all files of the skill as text. The skill's main file, with a name and a description at its top, must be among
+     them; the description of the tool names it. The lists `permissions`, `network_access`, `models`, `dependencies`
+     and `third_party_licenses` name everything the skill uses, and a list left out means none. A moderator approves
+     the listing and each version before people can get the skill.
 5. If an answer names missing or wrong fields, correct them and send again. Ask the person where you do not know the
    value. The same listing sent again, or the same version with the same files, returns the stored one.
 6. Give the person the address of the listing and its status, as the answer states them.
 
-The fields of a listing and of a version, with their limits: https://skillsoutpost.com/publish/agents#fields
+The input schema of each tool gives the fields of a listing and of a version, with their limits.
 
 ## Update
 
@@ -85,6 +79,6 @@ if the person asks for it.
 
 ## What this cannot do
 
-Prices and paid versions are set on the website, after the person connects Stripe there: https://skillsoutpost.com/publish
+Prices and paid versions are set on the Skills Outpost website, after the person connects Stripe there.
 Only text files can be sent, scripts included. Images, programs, archives, hidden files, and files with a password or
 key cannot.
